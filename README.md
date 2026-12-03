@@ -153,7 +153,7 @@ Available personalities:
 - **Queen Retirement Club:** Likes trading pieces and queens, and avoids early
   queen adventures.
 
-These are tendencies, not promises. Even `Balanced` keeps any configured
+These are tendencies. Even `Balanced` keeps any configured
 `Personal Variation`.
 
 ### Move quality and suggestions
