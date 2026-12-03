@@ -4,7 +4,8 @@ const engine = new FusionEngine(
     message => postMessage(message),
     error => { setTimeout(() => { throw error; }); },
     Number(new URL(import.meta.url).searchParams.get('identitySeed')),
-    new URL(import.meta.url).searchParams.get('standardUci') === '1'
+    new URL(import.meta.url).searchParams.get('standardUci') === '1',
+    new URL(import.meta.url).searchParams.get('allowExtraMaiaTime') === '1'
 );
 let loaded = false;
 

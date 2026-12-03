@@ -1,0 +1,7 @@
+Staunty chess-piece artwork
+
+Source: https://github.com/lichess-org/lila
+License: GNU Affero General Public License v3.0
+
+The corresponding AGPL-3.0 license text is included in
+maia3-upstream-AGPL-3.0.txt.

@@ -18,7 +18,7 @@
     "appId": "io.github.psyyke.fusion",
     "productName": "Fusion Runtime",
     "asar": false,
-    "files": ["main.cjs", "preload.cjs", "runner.html", "runner.js", "app/**/*", "LICENSE", "licenses/**/*"],
+    "files": ["main.cjs", "preload.cjs", "runner.html", "runner.js", "index.html", "app/**/*", "LICENSE", "licenses/**/*"],
     "win": { "target": "dir" }
   }
 }

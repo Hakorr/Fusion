@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="squares" width="2" height="2" patternUnits="userSpaceOnUse">
+      <path fill="#8d7965" d="M1 0h1v1H1zM0 1h1v1H0z"/>
+    </pattern>
+  </defs>
+  <path fill="#c5b8a5" d="M0 0h8v8H0z"/>
+  <path fill="url(#squares)" d="M0 0h8v8H0z"/>
+</svg>

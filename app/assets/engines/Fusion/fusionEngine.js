@@ -7,10 +7,11 @@ import { moveFeatures } from './personality.js';
 import { createSeed, individualStyle, isValidSeed } from './identity.js';
 
 export default class FusionEngine {
-    constructor(emit, onError, identitySeed, standardUci = false) {
+    constructor(emit, onError, identitySeed, standardUci = false, allowExtraMaiaTime = false) {
         this.emit = emit;
         this.onError = onError;
         this.standardUci = standardUci;
+        this.allowExtraMaiaTime = allowExtraMaiaTime;
         this.options = defaultOptions();
         this.identitySeed = isValidSeed(identitySeed) ? identitySeed : createSeed();
         this.board = new Chess();
@@ -273,9 +274,12 @@ export default class FusionEngine {
         if(search.neuralDone || (search.stopped && !search.waitForPolicy)) {
             this.finish(search);
         } else if(!search.neuralTimer) {
-            const remaining = search.movetime === null ? Infinity
+            const remaining = this.allowExtraMaiaTime || search.movetime === null ? Infinity
                 : Math.max(0, search.movetime - (performance.now() - search.startedAt));
             const wait = search.clockLimited ? 0 : Math.min(search.options['Maia Wait'], remaining);
+            if(this.allowExtraMaiaTime && search.movetime !== null && !search.clockLimited) {
+                this.report(`Browser search: allowing up to ${wait}ms extra for Maia after Stockfish finishes.`);
+            }
 
             search.neuralTimer = setTimeout(() => {
                 search.neuralError = new Error('Maia wait limit reached');

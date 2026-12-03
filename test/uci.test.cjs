@@ -32,6 +32,57 @@ test('GPU model conversion preserves every finite half-precision value and rejec
     }
 });
 
+test('browser Maia allowance returns a delayed policy without weakening UCI deadlines or bypassing Maia', async t => {
+    const assets = path.join(__dirname, '..', 'app', 'assets', 'engines', 'Fusion');
+    const { default: FusionEngine } = await import(pathToFileURL(path.join(assets, 'fusionEngine.js')));
+    const { defaultOptions } = await import(pathToFileURL(path.join(assets, 'options.js')));
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+
+    function pendingSearch(allowExtraMaiaTime, clockLimited = false) {
+        const lines = [];
+        const engine = Object.assign(Object.create(FusionEngine.prototype), {
+            emit: line => lines.push(line), closed: false, standardUci: false, allowExtraMaiaTime
+        });
+        const search = {
+            options: { ...defaultOptions(), 'Maia Wait': 1000, Randomness: 0 },
+            startedAt: performance.now() - 100, movetime: 50, clockLimited, stockDone: true,
+            legal: new Map([['e2e4', {}]]), frame: new Map(),
+            candidates: new Map([['e2e4', { move: 'e2e4', cp: 20, depth: 1, pv: ['e2e4'] }]]),
+            policy: null, neuralDone: false, finished: false
+        };
+        engine.current = search;
+        engine.finishWhenReady(search);
+        return { engine, search, lines };
+    }
+
+    for(const [browser, clock] of [[false, false], [true, true]]) {
+        const { search, lines } = pendingSearch(browser, clock);
+        t.mock.timers.tick(0);
+        assert.equal(search.finished, true);
+        assert.equal(lines.at(-1), 'bestmove (none)');
+        assert.ok(lines.some(line => line.includes('raw Stockfish is never substituted')));
+    }
+
+    const delayed = pendingSearch(true);
+    t.mock.timers.tick(150);
+    assert.equal(delayed.search.finished, false);
+    assert.ok(!delayed.lines.some(line => line.startsWith('bestmove ')));
+    delayed.search.policy = { e2e4: 1 };
+    delayed.search.neuralDone = true;
+    delayed.engine.finishWhenReady(delayed.search);
+    assert.equal(delayed.lines.at(-1), 'bestmove e2e4');
+    t.mock.timers.tick(1000);
+    assert.equal(delayed.lines.filter(line => line.startsWith('bestmove ')).length, 1);
+
+    const timeout = pendingSearch(true);
+    t.mock.timers.tick(999);
+    assert.equal(timeout.search.finished, false);
+    t.mock.timers.tick(1);
+    assert.equal(timeout.lines.at(-1), 'bestmove (none)');
+    assert.ok(timeout.lines.some(line => line.includes('Maia wait limit reached')));
+    assert.ok(timeout.lines.some(line => line.includes('raw Stockfish is never substituted')));
+});
+
 test('Windows executable runs Maia-backed UCI searches and shuts down', { timeout: 120000 }, async t => {
     assert.equal(process.platform, 'win32', 'the packaged executable requires Windows');
     const data = fs.mkdtempSync(path.join(os.tmpdir(), 'fusion-uci-test-'));

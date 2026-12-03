@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 256" shape-rendering="crispEdges">
+  <g fill="#476c3e">
+    <path d="M40 120h16v-16h64v16h24v64h-24v16H56v-16H40z"/>
+    <path d="M184 56h24V32h80v16h24v24h16v72h-24v24h-80v-16h-24v-24h-16z"/>
+    <path d="M368 88h24V72h56v16h24v24h16v48h-24v24h-72v-16h-24z"/>
+  </g>
+  <g fill="#6c9c4f">
+    <path d="M48 120h16v-16h48v16h24v40h-16v24H64v-16H48z"/>
+    <path d="M192 56h24V32h64v24h24v24h16v48h-24v24h-72v-16h-16v-24h-16z"/>
+    <path d="M376 88h24V72h40v16h24v24h16v32h-24v24h-56v-16h-24z"/>
+  </g>
+  <g fill="#98bf62">
+    <path d="M56 120h16v-16h32v16h16v16H88v16H56z"/>
+    <path d="M208 56h16V40h48v16h24v24h-24v16h-32V80h-32z"/>
+    <path d="M304 88h16v24h-16zM400 80h32v16h24v16h-32v16h-32v-16h8z"/>
+  </g>
+  <g fill="#c5d984">
+    <path d="M72 112h24v8H72zM224 48h32v8h-32zM280 64h16v8h-16zM408 88h24v8h-24z"/>
+  </g>
+  <g fill="#71513c">
+    <path d="M80 160h16v80H80zM64 152h8v16h16v8H72v-8h-8zM96 144h8v24h-8z"/>
+    <path d="M240 120h16v128h-16zM216 112h8v24h24v8h-24v-8h-8zM256 96h8v32h16v-16h8v24h-24v16h-8z"/>
+    <path d="M408 144h16v96h-16zM392 136h8v24h16v8h-16v-8h-8zM424 120h8v32h-8z"/>
+  </g>
+  <g fill="#a1794d">
+    <path d="M88 176h8v56h-8zM248 152h8v80h-8zM416 168h8v64h-8z"/>
+  </g>
+  <g fill="#edc85b">
+    <path d="M104 136h8v8h-8zM216 88h8v8h-8zM280 104h8v8h-8zM432 136h8v8h-8z"/>
+    <path d="M16 224h8v-8h8v8h8v8h-8v8h-8v-8h-8zM336 232h8v-8h8v8h8v8h-8v8h-8v-8h-8z"/>
+  </g>
+  <g fill="#e99a54">
+    <path d="M64 144h8v8h-8zM264 72h8v8h-8zM448 112h8v8h-8z"/>
+    <path d="M152 224h8v-8h8v8h8v8h-8v8h-8v-8h-8zM480 224h8v-8h8v8h8v8h-8v8h-8v-8h-8z"/>
+  </g>
+  <g fill="#f1df8b">
+    <path d="M24 224h8v8h-8zM344 232h8v8h-8zM160 224h8v8h-8zM488 224h8v8h-8z"/>
+  </g>
+  <g fill="#557e42">
+    <path d="M0 248h24v-8h16v8h32v-8h40v8h32v-8h32v8h40v-8h56v8h40v-8h48v8h32v-8h48v8h24v-8h32v8h16v8H0z"/>
+    <path d="M48 240v-16h8v16zM192 240v-16h8v16zM304 240v-16h8v16zM464 240v-16h8v16z"/>
+  </g>
+  <g fill="#8fb95c">
+    <path d="M8 248h8v-8h8v8h16v8H8zM112 248h8v-8h8v8h16v8h-32zM288 248h8v-8h8v8h16v8h-32zM432 248h8v-8h8v8h16v8h-32z"/>
+  </g>
+</svg>
