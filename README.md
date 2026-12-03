@@ -1,4 +1,4 @@
-# Fusion
+# Fusion Engine
 
 <img src="app/assets/images/fusion-logo.svg" width="96" height="96" alt="Fusion: a chess pawn framed by two interlocking leaves">
 
