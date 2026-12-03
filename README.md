@@ -57,22 +57,9 @@ input separately. Fusion does not currently have a measured Elo or
 Fusion and its A.C.A.S source are GPL-3.0. Maia and Stockfish have
 their own upstream copyright and GPL notices. The chess.js and ONNX Runtime
 notices are in `licenses` and `app\assets\engines\lc0\dist`. Electron's
-licences accompany the Windows build. The bundled model was copied from A.C.A.S.
-
-The Stockfish WebAssembly files were copied from A.C.A.S. Stockfish.js is
-available at https://github.com/nmrugg/stockfish.js. The exact corresponding
-source and build provenance of the copied WebAssembly binary still needs
-verification before distribution.
+licences accompany the Windows build.
 
 The bundled Maia ONNX file matches the model in the GPL-3.0-licensed
 maia-platform-frontend revision `0013cc8e6ec52c88f5b3d694781d4cc8427cb91a`:
 https://github.com/CSSLab/maia-platform-frontend/blob/0013cc8e6ec52c88f5b3d694781d4cc8427cb91a/public/maia3/maia3_simplified.onnx
 Its SHA-256 is `405bf76c15727dad8728b352c06a8f3c1b80fb2760e8d666b32485c63d75b856`.
-
-The separate Maia 3 code repository is AGPL-3.0. Its licence text is included
-with the notices. The precise source checkpoint and export process for this
-ONNX file, and whether the weights have separate terms, remain unclarified:
-https://github.com/CSSLab/maia3/issues/12.
-Do not treat the UCI notice or an upstream link as a complete source offer.
-Before distribution, provide all corresponding source, notices and build
-instructions required by the applicable licences.
