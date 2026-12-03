@@ -545,7 +545,15 @@ select option { background: var(--surface); color: var(--text); }
     color: var(--text);
 }
 
+@media (any-pointer: coarse) {
+    /* Keep the touch target attached when a tapped move clears its highlight. */
+    .board square.move-dest { pointer-events: none; }
+}
+
 @media (max-width: 1000px) {
+    @supports (height: 100svh) {
+        :root { --viewport-height: 100svh; }
+    }
     :root {
         --page-gutter: 16px;
         --mobile-board-size: min(calc(var(--page-width) - 2 * var(--page-gutter)), calc(var(--viewport-height) - 120px));

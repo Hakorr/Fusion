@@ -69,6 +69,10 @@ the browser needs enough memory and a supported WebGPU or WebAssembly runtime.
 The board uses ChessgroundX. The first engine startup can take a while while the
 model is loaded.
 
+Tap setting controls directly; their names do not focus or toggle them.
+On mobile, the board uses the small viewport height so hiding browser bars
+while scrolling does not resize it or shift the page.
+
 You can queue a premove while Fusion is thinking. It plays automatically after
 Fusion's reply if it is still legal. Starting a new game or setting a new
 position clears queued moves.
@@ -77,10 +81,10 @@ Finished games restart automatically after 10 seconds. The New game button
 starts immediately, and setting a new position cancels the pending restart.
 With Sound enabled, five quiet pulses begin five seconds before the restart.
 
-Right-drag on the board to draw planning arrows, or right-click a square to
+Right-drag on the board to draw warm-gold planning arrows, or right-click a square to
 mark it. Repeat the same gesture to remove a mark; a normal click clears the
-annotations. Hold Shift or Ctrl while right-clicking for red marks, Alt for
-blue, or both modifiers for yellow. Annotations do not play moves.
+annotations. Hold Shift or Ctrl while right-clicking for clay-red marks, Alt for
+muted blue, or both modifiers for pale gold. Annotations do not play moves.
 
 Original pixel-art foliage emerges in small clusters behind the board.
 Intertwined roots represent Fusion's blend of human intuition and analysis.

@@ -43,21 +43,21 @@
             <p id="status" class="game-status" role="status">Loading</p>
             <button id="new-game" type="button">New game</button>
             <button id="retry-engine" type="button" hidden>Retry</button>
-            <label class="game-setting">Think time
+            <div class="game-setting"><span>Think time</span>
                 <input id="think-time" type="number" min="0" max="120000" step="250" value="0"
-                    title="0 uses a randomized, position-aware think time">
-            </label>
-            <label class="game-setting">Promote to
+                    aria-label="Think time" title="0 uses a randomized, position-aware think time">
+            </div>
+            <div class="game-setting"><span>Promote to</span>
                 <select id="promotion" aria-label="Promote pawn to">
                     <option value="q">Queen</option>
                     <option value="r">Rook</option>
                     <option value="b">Bishop</option>
                     <option value="n">Knight</option>
                 </select>
-            </label>
-            <label class="game-setting sound-setting">Sound
-                <input id="sound" type="checkbox" checked>
-            </label>
+            </div>
+            <div class="game-setting sound-setting"><span>Sound</span>
+                <input id="sound" type="checkbox" aria-label="Sound" checked>
+            </div>
             <ol id="moves" aria-label="Moves"></ol>
             <section class="tool-section settings-section" aria-labelledby="settings-heading">
                 <h2 id="settings-heading">Settings</h2>
@@ -223,8 +223,19 @@
             events: { after: playMove }
         },
         premovable: { enabled: true },
-        drawable: { enabled: true }
+        drawable: {
+            enabled: true,
+            brushes: {
+                green: { color: '#cfa653' },
+                red: { color: '#bd8068' },
+                blue: { color: '#819c9e' },
+                yellow: { color: '#e3cb86' }
+            }
+        }
     });
+    boardElement.addEventListener('touchend', event => {
+        if(event.cancelable) event.preventDefault();
+    }, { capture: true, passive: false });
 
     function finishLoading(element) {
         if(!element.classList.contains('is-loading')) return;
@@ -519,13 +530,13 @@
     }
 
     function createSetting(option) {
-        const row = document.createElement('label');
+        const row = document.createElement('div');
         row.className = 'setting';
-        row.htmlFor = `setting-${option.name}`;
         const name = document.createElement('span');
         name.textContent = option.name;
         const control = document.createElement(option.type === 'combo' ? 'select' : 'input');
         control.id = `setting-${option.name}`;
+        control.setAttribute('aria-label', option.name);
 
         if(option.type === 'combo') {
             for(const value of option.vars) {
